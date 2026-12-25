@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новогодний тренажёр по №6 ОГЭ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="aurora"></div>
+    <div class="moon"></div>
+    <div class="trees"></div>
+  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="garland" aria-hidden="true"></div>
+
+  <header>
+    <h1>🎄 Тренажёр по №6 ОГЭ🎄</h1>
+    <p style="font-size: 24px;">Верно ли объяснение написания выделенного слова?</p>
+  </header>
+
+  <main>
+    <div class="score">
+      <span>🎁 Правильно: <b id="score">0</b> из <b id="total">0</b></span>
+      <span id="progress"></span>
+    </div>
+
+    <section id="quiz">
+      <h2 id="word">Загрузка…</h2>
+      <p id="explanation"></p>
+
+      <div class="answers">
+        <button id="yes" class="yes" disabled>✔ Верно</button>
+        <button id="no" class="no" disabled>✖ Неверно</button>
+      </div>
+
+      <p id="feedback" role="status"></p>
+      <button id="next" class="gold" hidden>Дальше →</button>
+    </section>
+
+    <section id="result" hidden>
+      <h2>🎉 С Новым годом!</h2>
+      <p id="summary"></p>
+      <button id="restart" class="gold">Пройти ещё раз</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="snow.js"></script>
+</body>
+</html>

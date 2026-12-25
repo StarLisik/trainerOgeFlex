@@ -1,0 +1,146 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { background: #050d1f; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 48px 16px 80px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  text-align: center;
+}
+
+#snow { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+
+.garland {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 34px;
+}
+
+/* два слоя лампочек через одну: пока один разгорается, другой гаснет */
+.garland::before,
+.garland::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20px 16px, #fff 2px, var(--c) 7px, transparent 15px) 0 0 / 80px 34px repeat-x;
+  animation: glow 2.4s ease-in-out infinite alternate, colors 9s linear infinite;
+}
+
+.garland::before { --c: #ffc53d; }
+
+.garland::after {
+  --c: #ff4d6d;
+  background-position: 40px 0;
+  animation-delay: -2.4s, -4.5s;
+}
+
+@keyframes glow {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+@keyframes colors {
+  to { filter: hue-rotate(360deg); }
+}
+
+/* живой фон */
+.sky {
+  background: radial-gradient(circle at top, #1f4a7a, #0b1d3a 55%, #050d1f);
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky > * { position: absolute; }
+
+.aurora {
+  top: -20%; left: -30%;
+  width: 160%; height: 70%;
+  background:
+    radial-gradient(ellipse 30% 35% at 25% 55%, rgba(60, 255, 170, .35), transparent 70%),
+    radial-gradient(ellipse 35% 30% at 60% 45%, rgba(80, 170, 255, .35), transparent 70%),
+    radial-gradient(ellipse 25% 35% at 80% 60%, rgba(190, 100, 255, .3), transparent 70%);
+  filter: blur(30px);
+  animation: aurora 14s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+  from { transform: translateX(-8%) skewX(-10deg); opacity: .6; }
+  to { transform: translateX(10%) skewX(12deg) scaleY(1.25); opacity: 1; }
+}
+
+.stars {
+  inset: 0;
+  background:
+    radial-gradient(circle at 20px 30px, #fff 1.5px, transparent 2.5px) 0 0 / 170px 190px,
+    radial-gradient(circle at 90px 120px, #ffe8a3 1px, transparent 2px) 0 0 / 230px 210px,
+    radial-gradient(circle at 50px 80px, #cfe4ff 1px, transparent 2px) 0 0 / 130px 150px;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+.moon {
+  top: 70px; right: 7%;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: #fff4c4;
+  box-shadow: 0 0 30px 10px rgba(255, 244, 196, .35);
+  animation: float 8s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  to { transform: translateY(14px); }
+}
+
+.trees {
+  left: 0; right: 0; bottom: 0;
+  height: 190px;
+  background: url("trees.svg") repeat-x bottom / 360px 190px;
+}
+
+h1 { font-family: Georgia, serif; color: #ffe8a3; margin: 0 0 8px; }
+header p { margin: 0 0 40px; opacity: .85; }
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  color: #1d2b22;
+  background: #fffaf0;
+  border: 6px solid #b3202a;
+  border-radius: 20px;
+  box-shadow: 0 0 0 4px #1e6b3a, 0 18px 40px rgba(0, 0, 0, .45);
+}
+
+.score { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: #1e6b3a; }
+h2 { font-size: clamp(1.4rem, 6vw, 2rem); color: #b3202a; overflow-wrap: anywhere; }
+#explanation { font-size: 1.1rem; line-height: 1.5; }
+.answers { display: flex; gap: 12px; justify-content: center; margin-top: 24px; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled { opacity: .45; cursor: default; }
+.yes { background: #1e6b3a; }
+.no { background: #b3202a; }
+.gold { background: #ffd54a; color: #3a2a00; }
+#feedback { min-height: 1.5em; font-weight: 700; }
+#feedback.right { color: #1e6b3a; }
+#feedback.wrong { color: #b3202a; }
+
+@media (prefers-reduced-motion: reduce) {
+  .garland::before, .garland::after, .sky > * { animation: none; }
+}
