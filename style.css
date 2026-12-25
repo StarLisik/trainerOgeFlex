@@ -20,7 +20,6 @@ body {
   height: 34px;
 }
 
-/* два слоя лампочек через одну: пока один разгорается, другой гаснет */
 .garland::before,
 .garland::after {
   content: "";
@@ -48,7 +47,6 @@ body {
   to { filter: hue-rotate(360deg); }
 }
 
-/* живой фон */
 .sky {
   background: radial-gradient(circle at top, #1f4a7a, #0b1d3a 55%, #050d1f);
   position: fixed;
